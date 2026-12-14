@@ -1,0 +1,35 @@
+
+diff --git a/app/src/main/java/helium314/keyboard/keyboard/clipboard/ClipboardHistoryView.kt b/app/src/main/java/helium314/keyboard/keyboard/clipboard/ClipboardHistoryView.kt
+--- a/app/src/main/java/helium314/keyboard/keyboard/clipboard/ClipboardHistoryView.kt
++++ b/app/src/main/java/helium314/keyboard/keyboard/clipboard/ClipboardHistoryView.kt
+@@ -10,7 +10,7 @@
+ import android.widget.ImageButton
+ import android.widget.LinearLayout
+ import android.widget.TextView
+-import androidx.recyclerview.widget.StaggeredGridLayoutManager
++import androidx.recyclerview.widget.LinearLayoutManager
+ import helium314.keyboard.event.HapticEvent
+ import helium314.keyboard.keyboard.KeyboardActionListener
+ import helium314.keyboard.keyboard.KeyboardElement
+@@ -86,8 +86,8 @@
+         placeholderView = findViewById(R.id.clipboard_empty_view)
+         clipboardRecyclerView = findViewById&lt;ClipboardHistoryRecyclerView&gt;(R.id.clipboard_list).apply {
+-            val colCount = resources.getInteger(R.integer.config_clipboard_keyboard_col_count)
+-            layoutManager = StaggeredGridLayoutManager(colCount, StaggeredGridLayoutManager.VERTICAL)
++            // Display clipboard entries in one vertical column.
++            layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
+             @Suppress("deprecation") // "no cache" should be fine according to warning in Android documentation
+             persistentDrawingCache = PERSISTENT_NO_CACHE
+diff --git a/app/src/main/res/layout/clipboard_entry_key.xml b/app/src/main/res/layout/clipboard_entry_key.xml
+--- a/app/src/main/res/layout/clipboard_entry_key.xml
++++ b/app/src/main/res/layout/clipboard_entry_key.xml
+@@ -35,6 +35,7 @@
+         &lt;TextView
+             android:id="@+id/clipboard_entry_text_content"
+             android:layout_width="match_parent"
+             android:layout_height="wrap_content"
+-            android:ellipsize="end"
+-            android:maxLines="4"/>
++            android:ellipsize="none"
++            android:maxLines="10"
++            android:scrollHorizontally="false"/>
